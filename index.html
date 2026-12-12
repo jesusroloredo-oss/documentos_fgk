@@ -100,17 +100,48 @@
   }
   .name { font-weight: 500; overflow-wrap: anywhere; }
   .size { color: var(--muted); font-size: 0.95rem; white-space: nowrap; }
-  .dl {
+  .actions { display: flex; gap: 0.5rem; }
+  .btn {
+    font: inherit;
     font-weight: 600;
+    font-size: 1rem;
     text-decoration: none;
-    color: #fff;
-    background: var(--blue);
+    cursor: pointer;
+    text-align: center;
     padding: 0.5rem 1rem;
     border-radius: 6px;
     white-space: nowrap;
+    border: 1.5px solid var(--blue);
+    background: var(--blue);
+    color: #fff;
   }
-  .dl:hover { background: var(--blue-dark); }
-  .dl:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+  .btn.ghost { background: #fff; color: var(--blue-dark); }
+  .btn.ghost:hover { background: var(--wash); }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  dialog#viewer {
+    width: min(1000px, 96vw);
+    height: min(92vh, 1100px);
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    color: var(--ink);
+    box-shadow: 0 10px 40px rgba(10, 30, 50, 0.4);
+  }
+  dialog#viewer[open] { display: flex; flex-direction: column; }
+  dialog#viewer::backdrop { background: rgba(10, 30, 50, 0.65); }
+  .v-bar {
+    display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;
+    padding: 0.7rem 1rem;
+    background: var(--wash);
+    border-bottom: 2px solid var(--blue);
+  }
+  .v-title { flex: 1 1 200px; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .v-body { flex: 1; min-height: 0; background: #e3eaf1; display: flex; align-items: center; justify-content: center; }
+  .v-body iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+  .v-body img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; }
 
   .msg { margin-top: 2rem; padding: 1.25rem 1.5rem; border-left: 5px solid var(--blue); background: var(--wash); }
   .msg strong { display: block; margin-bottom: 0.25rem; }
@@ -123,7 +154,9 @@
     .brand img { width: 64px; }
     li { grid-template-columns: 3rem 1fr; }
     .size { grid-column: 2; }
-    .dl { grid-column: 1 / -1; text-align: center; margin-top: 0.4rem; }
+    .actions { grid-column: 1 / -1; margin-top: 0.4rem; }
+    .actions .btn { flex: 1; }
+    dialog#viewer { width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -153,6 +186,17 @@
     <p class="msg" role="status">Cargando documentos…</p>
   </div>
 </main>
+
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="v-bar">
+    <p class="v-title" id="v-title"></p>
+    <button type="button" class="btn ghost" id="v-print" hidden>Imprimir</button>
+    <a class="btn ghost" id="v-open" target="_blank" rel="noopener">Abrir en otra pestaña</a>
+    <a class="btn" id="v-dl">Descargar</a>
+    <button type="button" class="btn ghost" id="v-close">Cerrar</button>
+  </div>
+  <div class="v-body" id="v-body"></div>
+</dialog>
 
 <footer>
   <div class="wrap">Los documentos se actualizan automáticamente cuando se añaden a la web.</div>
@@ -191,6 +235,65 @@ function detectRepo() {
 }
 
 function pretty(s) { return s.replace(/_/g, " "); }
+
+const IMG = ["PNG", "JPG", "JPEG", "GIF", "WEBP", "SVG"];
+const OFFICE = ["DOC", "DOCX", "XLS", "XLSX", "PPT", "PPTX"];
+const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+
+function fileUrl(rel) {
+  return CONFIG.folder + "/" + rel.split("/").map(encodeURIComponent).join("/");
+}
+
+/* Devuelve el tipo de previsualización posible para cada archivo */
+function previewKind(ext) {
+  if (ext === "PDF") return "pdf";
+  if (ext === "TXT") return "text";
+  if (IMG.includes(ext)) return "img";
+  if (OFFICE.includes(ext) && !isLocal) return "office";
+  return null;
+}
+
+const viewer = document.getElementById("viewer");
+const vBody = document.getElementById("v-body");
+const vTitle = document.getElementById("v-title");
+const vPrint = document.getElementById("v-print");
+const vOpen = document.getElementById("v-open");
+const vDl = document.getElementById("v-dl");
+
+function openPreview(x, kind) {
+  const rel = fileUrl(x.rel);
+  const abs = new URL(rel, location.href).href;
+  vTitle.textContent = pretty(x.base) + "." + x.ext.toLowerCase();
+  vOpen.href = abs;
+  vDl.href = rel;
+  vDl.setAttribute("download", x.file);
+  vBody.innerHTML = "";
+
+  let el;
+  if (kind === "img") {
+    el = document.createElement("img");
+    el.src = rel;
+    el.alt = pretty(x.base);
+  } else {
+    el = document.createElement("iframe");
+    el.title = "Vista previa de " + pretty(x.base);
+    el.src = kind === "office"
+      ? "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(abs)
+      : rel;
+  }
+  vBody.append(el);
+
+  vPrint.hidden = kind !== "pdf" && kind !== "text";
+  vPrint.onclick = () => {
+    try { el.contentWindow.focus(); el.contentWindow.print(); }
+    catch (e) { window.open(abs, "_blank", "noopener"); }
+  };
+  viewer.showModal();
+}
+
+document.getElementById("v-close").addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+viewer.addEventListener("close", () => { vBody.innerHTML = ""; });
 
 function formatSize(bytes) {
   if (bytes < 1024) return bytes + " B";
@@ -289,13 +392,26 @@ function render(filter) {
       name.className = "name"; name.textContent = pretty(x.base);
       const size = document.createElement("span");
       size.className = "size"; size.textContent = formatSize(x.size);
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      const kind = previewKind(x.ext);
+      if (kind) {
+        const pv = document.createElement("button");
+        pv.type = "button";
+        pv.className = "btn ghost";
+        pv.textContent = "Previsualizar";
+        pv.setAttribute("aria-label", "Previsualizar " + pretty(x.base));
+        pv.addEventListener("click", () => openPreview(x, kind));
+        actions.append(pv);
+      }
       const a = document.createElement("a");
-      a.className = "dl";
-      a.href = CONFIG.folder + "/" + x.rel.split("/").map(encodeURIComponent).join("/");
+      a.className = "btn";
+      a.href = fileUrl(x.rel);
       a.setAttribute("download", x.file);
       a.textContent = "Descargar";
       a.setAttribute("aria-label", "Descargar " + pretty(x.base));
-      li.append(ext, name, size, a);
+      actions.append(a);
+      li.append(ext, name, size, actions);
       ul.append(li);
     });
     sec.append(ul);
