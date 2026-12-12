@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentos de campeonatos · Federación Galega de Kárate</title>
+<meta name="description" content="Documentos de la Federación Galega de Kárate para descargar en cada campeonato.">
+<link rel="icon" href="logo_fgk-212x300.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a73b8;
+    --blue-dark: #0f4c7e;
+    --ink: #14283a;
+    --muted: #536677;
+    --line: #d5e1ec;
+    --wash: #eef4fa;
+    --bg: #ffffff;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --text: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    border-top: 10px solid var(--blue);
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
+
+  header { padding: 2.5rem 0 2rem; }
+  .brand { display: flex; align-items: center; gap: 1.75rem; }
+  .brand img { width: 96px; height: auto; flex: none; }
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 8vw, 4.25rem);
+    line-height: 0.95;
+    letter-spacing: 0.005em;
+    color: var(--blue-dark);
+  }
+  .org { margin: 0.6rem 0 0; color: var(--muted); font-weight: 500; }
+
+  .tools {
+    background: var(--wash);
+    border-block: 1px solid var(--line);
+    padding: 1rem 0;
+    position: sticky; top: 0; z-index: 5;
+  }
+  .tools .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .tools label { position: absolute; left: -9999px; }
+  .tools input {
+    flex: 1 1 260px;
+    font: inherit;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+  }
+  .tools input:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+  #count { color: var(--muted); font-size: 0.95rem; }
+
+  main { padding: 1rem 0 4rem; min-height: 40vh; }
+  section { margin-top: 2.25rem; }
+  h2 {
+    margin: 0 0 0.5rem;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--blue-dark);
+  }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--blue); }
+  li {
+    display: grid;
+    grid-template-columns: 3.4rem 1fr auto auto;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ext {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: center;
+    padding: 0.35rem 0;
+    border-radius: 4px;
+    background: var(--wash);
+    color: var(--blue-dark);
+    border: 1px solid var(--line);
+  }
+  .name { font-weight: 500; overflow-wrap: anywhere; }
+  .size { color: var(--muted); font-size: 0.95rem; white-space: nowrap; }
+  .dl {
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    background: var(--blue);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .dl:hover { background: var(--blue-dark); }
+  .dl:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  .msg { margin-top: 2rem; padding: 1.25rem 1.5rem; border-left: 5px solid var(--blue); background: var(--wash); }
+  .msg strong { display: block; margin-bottom: 0.25rem; }
+  .msg code { background: #fff; padding: 0.1rem 0.4rem; border-radius: 4px; border: 1px solid var(--line); }
+
+  footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 600px) {
+    .brand { gap: 1rem; }
+    .brand img { width: 64px; }
+    li { grid-template-columns: 3rem 1fr; }
+    .size { grid-column: 2; }
+    .dl { grid-column: 1 / -1; text-align: center; margin-top: 0.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap brand">
+    <img src="logo_fgk-212x300.png" alt="Escudo de la Federación Galega de Kárate" width="212" height="300">
+    <div>
+      <h1>Documentos de campeonatos</h1>
+      <p class="org">Federación Galega de Kárate</p>
+    </div>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="wrap">
+    <label for="q">Buscar documento</label>
+    <input id="q" type="search" placeholder="Buscar documento…" autocomplete="off" disabled>
+    <span id="count" aria-live="polite"></span>
+  </div>
+</div>
+
+<main>
+  <div class="wrap" id="list">
+    <p class="msg" role="status">Cargando documentos…</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Los documentos se actualizan automáticamente cuando se añaden a la web.</div>
+</footer>
+
+<script>
+/* ─── Configuración ─────────────────────────────────────────────
+   Normalmente NO hace falta tocar nada: el usuario y el repositorio
+   se detectan solos a partir de la dirección de GitHub Pages
+   (usuario.github.io/repositorio). Rellena owner y repo solo si usas
+   un dominio propio o quieres probar la página en tu ordenador.     */
+const CONFIG = {
+  owner: "",
+  repo: "",
+  branch: "HEAD",   // "HEAD" = rama principal del repositorio
+  folder: "files"   // carpeta con los documentos
+};
+/* ─────────────────────────────────────────────────────────────── */
+
+const listEl = document.getElementById("list");
+const countEl = document.getElementById("count");
+const qEl = document.getElementById("q");
+const collator = new Intl.Collator("es", { numeric: true, sensitivity: "base" });
+let groups = [];
+
+function detectRepo() {
+  if (CONFIG.owner && CONFIG.repo) return { owner: CONFIG.owner, repo: CONFIG.repo };
+  const host = location.hostname;
+  if (host.endsWith(".github.io")) {
+    const owner = host.replace(".github.io", "");
+    const first = location.pathname.split("/").filter(Boolean)[0];
+    const repo = first && !first.includes(".") ? first : host;
+    return { owner, repo };
+  }
+  return null;
+}
+
+function pretty(s) { return s.replace(/_/g, " "); }
+
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+  return (bytes / 1024 / 1024).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " MB";
+}
+
+function message(title, body) {
+  listEl.innerHTML = "";
+  const p = document.createElement("div");
+  p.className = "msg";
+  p.setAttribute("role", "status");
+  const s = document.createElement("strong");
+  s.textContent = title;
+  const d = document.createElement("div");
+  d.innerHTML = body;
+  p.append(s, d);
+  listEl.append(p);
+  countEl.textContent = "";
+}
+
+async function load() {
+  const repoInfo = detectRepo();
+  if (!repoInfo) {
+    message("Falta configurar el repositorio",
+      "Esta página no está en GitHub Pages. Rellena <code>owner</code> y <code>repo</code> en la sección <code>CONFIG</code> de <code>index.html</code>.");
+    return;
+  }
+  const url = `https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/git/trees/${CONFIG.branch}?recursive=1`;
+  let data;
+  try {
+    const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+  } catch (e) {
+    message("No se han podido cargar los documentos",
+      "Comprueba que el repositorio es público e inténtalo de nuevo en unos minutos.");
+    return;
+  }
+
+  const prefix = CONFIG.folder + "/";
+  const files = data.tree
+    .filter(n => n.type === "blob" && n.path.startsWith(prefix))
+    .map(n => n.path.slice(prefix.length))
+    .filter(p => !p.split("/").some(part => part.startsWith(".")))
+    .map(p => {
+      const i = p.lastIndexOf("/");
+      const file = p.slice(i + 1);
+      const dot = file.lastIndexOf(".");
+      return {
+        rel: p,
+        dir: i === -1 ? "" : p.slice(0, i),
+        file,
+        base: dot > 0 ? file.slice(0, dot) : file,
+        ext: dot > 0 ? file.slice(dot + 1).toUpperCase() : "—",
+        size: data.tree.find(n => n.path === prefix + p).size
+      };
+    });
+
+  const byDir = new Map();
+  files.forEach(f => {
+    if (!byDir.has(f.dir)) byDir.set(f.dir, []);
+    byDir.get(f.dir).push(f);
+  });
+  groups = [...byDir.keys()]
+    .sort((a, b) => a === "" ? -1 : b === "" ? 1 : collator.compare(b, a)) // raíz primero; carpetas de más nuevas a más antiguas
+    .map(dir => ({ dir, files: byDir.get(dir).sort((a, b) => collator.compare(a.file, b.file)) }));
+
+  qEl.disabled = false;
+  render("");
+}
+
+function render(filter) {
+  const f = filter.trim().toLowerCase();
+  listEl.innerHTML = "";
+  let shown = 0;
+  const onlyRoot = groups.length === 1 && groups[0].dir === "";
+
+  groups.forEach(g => {
+    const items = g.files.filter(x => !f || (x.dir + "/" + x.file).toLowerCase().includes(f));
+    if (!items.length) return;
+    shown += items.length;
+
+    const sec = document.createElement("section");
+    if (!onlyRoot) {
+      const h = document.createElement("h2");
+      h.textContent = g.dir === "" ? "Documentos generales" : pretty(g.dir).split("/").join(" / ");
+      sec.append(h);
+    }
+    const ul = document.createElement("ul");
+    items.forEach(x => {
+      const li = document.createElement("li");
+      const ext = document.createElement("span");
+      ext.className = "ext"; ext.textContent = x.ext;
+      const name = document.createElement("span");
+      name.className = "name"; name.textContent = pretty(x.base);
+      const size = document.createElement("span");
+      size.className = "size"; size.textContent = formatSize(x.size);
+      const a = document.createElement("a");
+      a.className = "dl";
+      a.href = CONFIG.folder + "/" + x.rel.split("/").map(encodeURIComponent).join("/");
+      a.setAttribute("download", x.file);
+      a.textContent = "Descargar";
+      a.setAttribute("aria-label", "Descargar " + pretty(x.base));
+      li.append(ext, name, size, a);
+      ul.append(li);
+    });
+    sec.append(ul);
+    listEl.append(sec);
+  });
+
+  if (!shown) {
+    if (f) message("Sin resultados", "Ningún documento coincide con la búsqueda.");
+    else message("Todavía no hay documentos", "Sube archivos a la carpeta <code>" + CONFIG.folder + "</code> del repositorio y aparecerán aquí.");
+    return;
+  }
+  countEl.textContent = shown + (shown === 1 ? " documento" : " documentos");
+}
+
+qEl.addEventListener("input", () => render(qEl.value));
+load();
+</script>
+</body>
+</html>
