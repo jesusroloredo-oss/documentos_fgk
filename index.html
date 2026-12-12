@@ -36,7 +36,15 @@
 
   header { padding: 2.5rem 0 2rem; }
   .brand { display: flex; align-items: center; gap: 1.75rem; }
-  .brand img { width: 96px; height: auto; flex: none; }
+  .brand > img.brand-logo { width: 96px; height: auto; flex: none; }
+  .brand-main { flex: 1; min-width: 0; }
+  .brand-photo {
+    width: 220px;
+    max-width: 28%;
+    height: auto;
+    flex: none;
+    border-radius: 8px;
+  }
   h1 {
     margin: 0;
     font-family: var(--display);
@@ -150,8 +158,10 @@
   footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.95rem; }
 
   @media (max-width: 600px) {
-    .brand { gap: 1rem; }
-    .brand img { width: 64px; }
+    .brand { gap: 0.75rem; }
+    .brand > img.brand-logo { width: 56px; }
+    .brand-photo { width: 112px; max-width: 26%; border-radius: 5px; }
+    h1 { font-size: clamp(1.8rem, 9vw, 2.5rem); }
     li { grid-template-columns: 3rem 1fr; }
     .size { grid-column: 2; }
     .actions { grid-column: 1 / -1; margin-top: 0.4rem; }
@@ -165,11 +175,12 @@
 
 <header>
   <div class="wrap brand">
-    <img src="logo_fgk-212x300.png" alt="Escudo de la Federación Galega de Kárate" width="212" height="300">
-    <div>
+    <img class="brand-logo" src="logo_fgk-212x300.png" alt="Escudo de la Federación Galega de Kárate" width="212" height="300">
+    <div class="brand-main">
       <h1>Documentos de campeonatos</h1>
       <p class="org">Federación Galega de Kárate</p>
     </div>
+    <img class="brand-photo" src="Meta de camellos con Michiño y Staffados.png" alt="Meta de camellos con Michiño y Staffados" width="1536" height="1024">
   </div>
 </header>
 
