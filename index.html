@@ -151,6 +151,25 @@
   .v-body iframe { width: 100%; height: 100%; border: 0; background: #fff; }
   .v-body img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; }
 
+  dialog#guide-viewer {
+    width: min(760px, 96vw);
+    max-height: 92vh;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    color: var(--ink);
+    box-shadow: 0 10px 40px rgba(10, 30, 50, 0.4);
+  }
+  dialog#guide-viewer::backdrop { background: rgba(10, 30, 50, 0.65); }
+  .guide-body { max-height: calc(92vh - 4rem); overflow-y: auto; padding: 1.5rem; background: var(--wash); }
+  .guide-card { max-width: 620px; margin: 0 auto; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .guide-steps { margin: 0; padding-left: 1.5rem; }
+  .guide-steps li { display: list-item; padding: 0.45rem 0; border: 0; }
+  .guide-steps a { color: var(--blue-dark); overflow-wrap: anywhere; }
+  li.guide-item { grid-template-columns: 3.4rem 1fr auto; }
+  li.guide-item .size { display: none; }
+
   .msg { margin-top: 2rem; padding: 1.25rem 1.5rem; border-left: 5px solid var(--blue); background: var(--wash); }
   .msg strong { display: block; margin-bottom: 0.25rem; }
   .msg code { background: #fff; padding: 0.1rem 0.4rem; border-radius: 4px; border: 1px solid var(--line); }
@@ -167,6 +186,8 @@
     .actions { grid-column: 1 / -1; margin-top: 0.4rem; }
     .actions .btn { flex: 1; }
     dialog#viewer { width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; }
+    dialog#guide-viewer { width: 100vw; max-height: 100vh; height: 100vh; border-radius: 0; }
+    .guide-body { max-height: calc(100vh - 4rem); padding: 1rem; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -209,6 +230,25 @@
   <div class="v-body" id="v-body"></div>
 </dialog>
 
+<dialog id="guide-viewer" aria-labelledby="guide-title">
+  <div class="v-bar">
+    <p class="v-title" id="guide-title">Protocolo de partes para peques</p>
+    <button type="button" class="btn ghost" id="guide-close">Cerrar</button>
+  </div>
+  <div class="guide-body">
+    <div class="guide-card">
+      <ol class="guide-steps">
+        <li>Acceder a la web → <a href="https://xogade.xunta.gal/dashboard" target="_blank" rel="noopener">https://xogade.xunta.gal/dashboard</a></li>
+        <li>Login con <a href="mailto:secretaria@federaciongallegakarate.com">secretaria@federaciongallegakarate.com</a></li>
+        <li>Participantes</li>
+        <li>Introducir Nombre y/o apellidos</li>
+        <li>Seleccionar competidor</li>
+        <li>Xerar carné y seguir instrucciones</li>
+      </ol>
+    </div>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">Los documentos se actualizan automáticamente cuando se añaden a la web.</div>
 </footer>
@@ -230,6 +270,7 @@ const CONFIG = {
 const listEl = document.getElementById("list");
 const countEl = document.getElementById("count");
 const qEl = document.getElementById("q");
+const guideViewer = document.getElementById("guide-viewer");
 const collator = new Intl.Collator("es", { numeric: true, sensitivity: "base" });
 let groups = [];
 
@@ -305,6 +346,12 @@ function openPreview(x, kind) {
 document.getElementById("v-close").addEventListener("click", () => viewer.close());
 viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
 viewer.addEventListener("close", () => { vBody.innerHTML = ""; });
+document.getElementById("guide-close").addEventListener("click", () => guideViewer.close());
+guideViewer.addEventListener("click", e => { if (e.target === guideViewer) guideViewer.close(); });
+
+function openGuide() {
+  guideViewer.showModal();
+}
 
 function formatSize(bytes) {
   if (bytes < 1024) return bytes + " B";
@@ -363,6 +410,15 @@ async function load() {
         size: data.tree.find(n => n.path === prefix + p).size
       };
     });
+  files.push({
+    dir: "Protocolos",
+    file: "Protocolo de partes para peques",
+    base: "Protocolo de partes para peques",
+    ext: "GUÍA",
+    size: 0,
+    guide: true,
+    searchText: "Acceder a la web https://xogade.xunta.gal/dashboard Login secretaria@federaciongallegakarate.com Participantes Introducir Nombre y/o apellidos Seleccionar competidor Xerar carné y seguir instrucciones"
+  });
 
   const byDir = new Map();
   files.forEach(f => {
@@ -384,7 +440,7 @@ function render(filter) {
   const onlyRoot = groups.length === 1 && groups[0].dir === "";
 
   groups.forEach(g => {
-    const items = g.files.filter(x => !f || (x.dir + "/" + x.file).toLowerCase().includes(f));
+    const items = g.files.filter(x => !f || (x.dir + "/" + x.file + " " + (x.searchText || "")).toLowerCase().includes(f));
     if (!items.length) return;
     shown += items.length;
 
@@ -397,31 +453,42 @@ function render(filter) {
     const ul = document.createElement("ul");
     items.forEach(x => {
       const li = document.createElement("li");
+      if (x.guide) li.classList.add("guide-item");
       const ext = document.createElement("span");
       ext.className = "ext"; ext.textContent = x.ext;
       const name = document.createElement("span");
       name.className = "name"; name.textContent = pretty(x.base);
       const size = document.createElement("span");
-      size.className = "size"; size.textContent = formatSize(x.size);
+      size.className = "size"; size.textContent = x.guide ? "" : formatSize(x.size);
       const actions = document.createElement("div");
       actions.className = "actions";
-      const kind = previewKind(x.ext);
-      if (kind) {
-        const pv = document.createElement("button");
-        pv.type = "button";
-        pv.className = "btn ghost";
-        pv.textContent = "Previsualizar";
-        pv.setAttribute("aria-label", "Previsualizar " + pretty(x.base));
-        pv.addEventListener("click", () => openPreview(x, kind));
-        actions.append(pv);
+      if (x.guide) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn";
+        button.textContent = "Guía";
+        button.setAttribute("aria-label", "Abrir guía: " + pretty(x.base));
+        button.addEventListener("click", openGuide);
+        actions.append(button);
+      } else {
+        const kind = previewKind(x.ext);
+        if (kind) {
+          const pv = document.createElement("button");
+          pv.type = "button";
+          pv.className = "btn ghost";
+          pv.textContent = "Previsualizar";
+          pv.setAttribute("aria-label", "Previsualizar " + pretty(x.base));
+          pv.addEventListener("click", () => openPreview(x, kind));
+          actions.append(pv);
+        }
+        const a = document.createElement("a");
+        a.className = "btn";
+        a.href = fileUrl(x.rel);
+        a.setAttribute("download", x.file);
+        a.textContent = "Descargar";
+        a.setAttribute("aria-label", "Descargar " + pretty(x.base));
+        actions.append(a);
       }
-      const a = document.createElement("a");
-      a.className = "btn";
-      a.href = fileUrl(x.rel);
-      a.setAttribute("download", x.file);
-      a.textContent = "Descargar";
-      a.setAttribute("aria-label", "Descargar " + pretty(x.base));
-      actions.append(a);
       li.append(ext, name, size, actions);
       ul.append(li);
     });
